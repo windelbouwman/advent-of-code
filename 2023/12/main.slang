@@ -1,14 +1,14 @@
 module main
 
-from std import read_file, print, str_get, str_len
-from base.strlib import split_lines, split_string
+from std import print, str_get, str_len, get_arg
+from base.strlib import split_string
+from base.fs import Path, new_path
 from base.listtype import List
 from base.hashmap import HashMap, new_hashmap_str
 from aoclib import get_numbers
 
 pub fn main() -> int:
-	# let puzzle = load_data(filename: "12/example1.txt")
-	let puzzle = load_data(filename: "12/input.txt")
+	let puzzle = load_data(filename: new_path(filename:get_arg(arg:0)))
 	part1(puzzle)
 	part2(puzzle)
 	0
@@ -96,10 +96,10 @@ fn can_fit(pattern: str, start: int, size: int) -> bool:
 	else:
 		true
 
-fn load_data(filename: str) -> Puzzle:
+fn load_data(filename: Path) -> Puzzle:
 	print("Loading {filename}")
 	let rows: List[Row] = List()
-	for line in split_lines(text: read_file(filename)):
+	for line in filename.read_lines():
 		let parts = split_string(text: line, sep: ' ')
 		let pattern = parts[0]
 		let damaged = get_numbers(text: parts[1], sep: ',')

@@ -1,19 +1,22 @@
 module main
 
-from std import print, read_file, str_get, str_len
+from std import print, str_get, str_len, get_arg
 from base.strlib import split_lines, is_digit, find_char, reverse_find_char, str_to_int
+from base.fs import new_path
 from base.optiontype import option_unwrap
 from base.hashmap import HashMap, new_hashmap_str
 from aoclib import find_string, rfind_string
 
-pub fn main():
-	part1()
-	part2()
+pub fn main() -> int:
+	let filename = new_path(filename: get_arg(arg: 0))
+	let text = filename.read_text()
+	part1(text)
+	part2(text)
 	print("Done")
+	0
 
-fn part1():
+fn part1(text: str):
 	print("Part 1")
-	let text = read_file(filename: "input.txt")
 
 	var sum = 0
 	for line in split_lines(text):
@@ -26,10 +29,8 @@ fn part1():
 
 	print("Sum: {sum}")  # 54644
 
-fn part2():
+fn part2(text: str):
 	print("Part 2")
-	let text = read_file(filename: "input.txt")
-	# let text = read_file("example.txt")
 	let patterns: HashMap[str,int] = new_hashmap_str()
 	patterns.insert(key: "one", value: 1)
 	patterns.insert(key: "two", value: 2)

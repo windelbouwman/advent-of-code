@@ -1,25 +1,26 @@
 module main
 
-from std import read_file, print, str_len
-from base.strlib import split_lines, split_string
+from std import print, str_len, get_arg
+from base.strlib import split_string
 from base.utils import assert
+from base.fs import Path, new_path
 from base.listtype import List
 from aoclib import get_numbers, find_min_value
 from base.sorting import sort_list
 
-pub fn main():
-	# let puzzle = load_data(filename: "example.txt")
-	let puzzle = load_data(filename: "input.txt")
+pub fn main()->int:
+	let puzzle = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	part1(puzzle)
 	part2(puzzle)
+	0
 
-fn load_data(filename: str) -> Puzzle:
+fn load_data(filename: Path) -> Puzzle:
 	var state = 0
 	var seeds = List()
 	var mapname = ""
 	var rangemaps: List[IntervalMap] = List()
 	let mappings: List[Mapping] = List()
-	for line in split_lines(text: read_file(filename)):
+	for line in filename.read_lines():
 		switch state:
 			0:
 				print("Seed: {line}")

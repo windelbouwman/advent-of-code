@@ -1,22 +1,21 @@
 module main
 
-from std import print, read_file, str_len
-from base.strlib import split_lines
+from std import print, get_arg, str_len
+from base.fs import Path, new_path
 from base.listtype import List
 
 pub fn main() -> int:
-	# let filename = "example.txt"
-	let filename = "input.txt"
+	let filename = new_path(filename: get_arg(arg: 0))
 	let puzzle = load_input(filename)
 	part1(puzzle)
 	0
 
-fn load_input(filename: str) -> Puzzle:
+fn load_input(filename: Path) -> Puzzle:
 	let galaxies: List[Point] = List()
 	var row = 0
 	var x_max = 0
 
-	for line in split_lines(text: read_file(filename)):
+	for line in filename.read_lines():
 		var col = 0
 		let n = str_len(text: line)
 		if n > x_max:

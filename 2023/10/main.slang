@@ -1,7 +1,8 @@
 module main
 
-from std import read_file, print, str_len, float_to_str
-from base.strlib import split_lines, find_char
+from std import get_arg, print, str_len, float_to_str
+from base.strlib import find_char
+from base.fs import new_path
 from base.listtype import List
 from base.optiontype import Option
 from base.hashmap import HashMap, new_hashmap_str
@@ -11,12 +12,12 @@ pub fn main() -> int:
 	# let filename = "example.txt"
 	# let filename = "example3.txt"  # enclosed = 4
 	# let filename = "example4.txt"  # enclosed = 10
-	let filename = "input.txt"
+	let filename = new_path(filename: get_arg(arg: 0))
 
 	let s_pos = Point(x: 0, y: 0)
 	let rows: List[str] = List()
 	var r = 0
-	for line in split_lines(text: read_file(filename)):
+	for line in filename.read_lines():
 		rows.append(line)
 		case find_char(text: line, criterium: is_S):
 			None:

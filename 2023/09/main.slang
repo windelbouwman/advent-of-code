@@ -1,18 +1,17 @@
 module main
 
-from std import read_file, print
-from base.strlib import split_lines
+from std import print, get_arg
+from base.fs import Path, new_path
 from aoclib import get_numbers
 from base.functools import all
 from base.utils import assert
 from base.listtype import List
 
 pub fn main() -> int:
-	# let filename = "example.txt"
-	let filename = "input.txt"
+	let filename = new_path(filename: get_arg(arg: 0))
 	var s = 0
 	var s2 = 0
-	for line in split_lines(text: read_file(filename)):
+	for line in filename.read_lines():
 		let numbers = get_numbers(text: line, sep: ' ')
 		s += predict(numbers)  # part 1
 		s2 += backfill(numbers)  # part 2

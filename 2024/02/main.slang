@@ -1,21 +1,21 @@
 module main
 
-from std import print, read_file
+from std import print, get_arg
 from base.math import abs
+from base.fs import Path, new_path
 from base.strlib import str_to_int, split_string, split_lines
 from base.functools import map, all
 from base.listtype import List
 
 pub fn main() -> int:
-	let reports = load_puzzle(filename: "02/input.txt")
-	# let reports = load_puzzle(filename: "02/example.txt")
+	let reports = load_puzzle(filename: new_path(filename: get_arg(arg: 0)))
 	part1(reports)
 	part2(reports)
 	0
 
-fn load_puzzle(filename: str) -> List[List[int]]:
+fn load_puzzle(filename: Path) -> List[List[int]]:
 	let reports: List[List[int]] = List()
-	for line in split_lines(text: read_file(filename)):
+	for line in split_lines(text: filename.read_text()):
 		let levels = map(values: split_string(text: line, sep: ' '), function: str_to_int)
 		reports.append(levels)
 	reports

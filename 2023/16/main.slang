@@ -1,15 +1,14 @@
 module main
 
-from std import print, read_file
+from std import print, get_arg
+from base.fs import Path, new_path
 from base.utils import panic
 from base.math import max
 from base.listtype import List
 from base.vectype import Vector, new_vector
-from base.strlib import split_lines
 
 pub fn main() -> int:
-	# let grid = load_grid(filename: "16/example.txt")
-	let grid = load_grid(filename: "16/input.txt")
+	let grid = load_grid(filename: new_path(filename: get_arg(arg: 0)))
 	# grid.dump()
 	ray_trace(grid, row: 0, col: 0, direction: Direction.Right())
 	# grid.dump()
@@ -134,10 +133,9 @@ fn ray_trace(grid: Grid, row: int, col: int, direction: Direction):
 			step(ray)
 			# print("Ray: {ray.row},{ray.col}")
 
-fn load_grid(filename: str) -> Grid:
+fn load_grid(filename: Path) -> Grid:
 	let rows: Vector[Vector[Cell]] = new_vector()
-	let lines = split_lines(text: read_file(filename))
-	for line in lines:
+	for line in filename.read_lines():
 		let row: Vector[Cell] = new_vector()
 		for c in line:
 			row.append(Cell(c, up: false, down: false, left: false, right: false, energized: false))

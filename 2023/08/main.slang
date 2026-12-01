@@ -1,8 +1,9 @@
 module main
 
 from std import read_file, print, str_len, str_slice, str_get
-from base.strlib import split_lines, split_string, trim
+from base.strlib import split_string, trim
 from base.utils import panic
+from base.fs import Path, new_path
 from base.listtype import List
 from base.hashmap import HashMap, new_hashmap_str
 
@@ -10,7 +11,7 @@ from base.hashmap import HashMap, new_hashmap_str
 pub fn main() -> int:
 	# let puzzle = load_data(filename: "example.txt")
 	# let puzzle = load_data(filename: "example3.txt")
-	let puzzle = load_data(filename: "input.txt")
+	let puzzle = load_data(filename: new_path(filename: "input.txt"))
 	part1(puzzle)
 	# Part 2 takes too much memory .....
 	# part2(puzzle)
@@ -84,12 +85,12 @@ fn part2(puzzle: Puzzle):
 
 	print("Part 2 steps: {steps}")
 
-fn load_data(filename: str) -> Puzzle:
+fn load_data(filename: Path) -> Puzzle:
 	var section = 0
 	var sequence = ""
 	let left: HashMap[str,str] = new_hashmap_str()
 	let right: HashMap[str,str] = new_hashmap_str()
-	for line in split_lines(text: read_file(filename)):
+	for line in filename.read_lines():
 		if str_len(text: line) == 0:
 			section += 1
 		else:

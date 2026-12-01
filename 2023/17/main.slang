@@ -1,15 +1,14 @@
 module main
 
-from std import print, read_file
+from std import print, get_arg
+from base.fs import Path, new_path
 from base.vectype import Vector, new_vector
 from base.heapq import PriorityQueue, new_priority_queue_with_capacity
-from base.strlib import split_lines, digit_to_int
+from base.strlib import digit_to_int
 from base.hashmap import HashMap, new_hashmap
 
 pub fn main() -> int:
-	# let grid = load_grid(filename: "17/example.txt")
-	# let grid = load_grid(filename: "17/example2.txt")
-	let grid = load_grid(filename: "17/input.txt")
+	let grid = load_grid(filename: new_path(filename: get_arg(arg: 0)))
 	part1(grid)
 	0
 
@@ -190,10 +189,9 @@ fn direction_to_string(direction?: Direction) -> str:
 		Right:
 			"R"
 
-fn load_grid(filename: str) -> Grid:
+fn load_grid(filename: Path) -> Grid:
 	let rows: Vector[Vector[int]] = new_vector()
-	let lines = split_lines(text: read_file(filename))
-	for line in lines:
+	for line in filename.read_lines():
 		let row: Vector[int] = new_vector()
 		for c in line:
 			row.append(digit_to_int(c))

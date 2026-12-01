@@ -1,22 +1,22 @@
 module main
 
-from std import read_file, print
-from base.strlib import split_lines, split_string, str_to_int
+from std import get_arg, print
+from base.strlib import split_string, str_to_int
 from base.listtype import List
+from base.fs import Path, new_path
 from aoclib import get_numbers
 from base.math import sqrt, floor, ceil
 from base.functools import zip
 
 
 pub fn main() -> int:
-	# let puzzle = load_data(filename: "example.txt")
-	let puzzle = load_data(filename: "input.txt")
+	let puzzle = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	part1(puzzle)
 	part2(puzzle)
 	0
 
-fn load_data(filename: str) -> Puzzle:
-	let lines = split_lines(text: read_file(filename))
+fn load_data(filename: Path) -> Puzzle:
+	let lines = filename.read_lines()
 	let line1 = lines.get(index: 0)
 	let line2 = lines.get(index: 1)
 	let times = get_numbers(text: split_string(text: line1, sep: ':').last(), sep: ' ')

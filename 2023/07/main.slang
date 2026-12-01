@@ -1,23 +1,23 @@
 module main
 
-from std import read_file, print
-from base.strlib import split_lines, split_string, str_to_int
+from std import get_arg, print
+from base.strlib import split_string, str_to_int
+from base.fs import Path, new_path
 from base.listtype import List
 from base.hashmap import HashMap, new_hashmap_str
 from base.sorting import sort_list
 from base.utils import panic, assert
 
 pub fn main() -> int:
-	# let puzzle = load_data("example.txt")
-	let puzzle = load_data(filename: "input.txt")
+	let puzzle = load_data(filename:new_path(filename: get_arg(arg: 0)))
 	# let puzzle = load_data(filename: "example.txt")
 	part1(puzzle)
 	0
 
-fn load_data(filename: str) -> Puzzle:
+fn load_data(filename: Path) -> Puzzle:
 	let cards = 1
 	let hands: List[Hand] = List()
-	for line in split_lines(text: read_file(filename)):
+	for line in filename.read_lines():
 		let parts = split_string(text: line, sep: ' ')
 		let text = parts.first()
 		let bid = str_to_int(parts.last())

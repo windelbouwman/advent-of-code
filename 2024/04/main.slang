@@ -1,12 +1,12 @@
 module main
 
-from std import print, read_file
+from std import print, get_arg
+from base.fs import Path, new_path
 from base.vectype import Vector, new_vector
 from base.strlib import split_lines
 
 pub fn main() -> int:
-	let grid = load_grid(filename: "04/input.txt")
-	# let grid = load_grid(filename: "04/example.txt")
+	let grid = load_grid(filename: new_path(filename: get_arg(arg: 0)))
 	part1(grid)
 	part2(grid)
 	0
@@ -73,9 +73,9 @@ fn match_word(grid: Grid, word: str, row: int, col: int, drow: int, dcol: int) -
 			return false
 	return true
 
-fn load_grid(filename: str) -> Grid:
+fn load_grid(filename: Path) -> Grid:
 	let rows: Vector[Vector[char]] = new_vector()
-	let lines = split_lines(text: read_file(filename))
+	let lines = split_lines(text: filename.read_text())
 	for line in lines:
 		let row: Vector[char] = new_vector()
 		for c in line:

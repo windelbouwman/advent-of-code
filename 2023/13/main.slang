@@ -1,14 +1,13 @@
 module main
 
-from std import print, read_file, str_len
+from std import print, get_arg, str_len
 from base.utils import panic
-from base.strlib import split_lines
+from base.fs import Path, new_path
 from base.listtype import List
 from base.vectype import Vector, new_vector
 
 pub fn main() -> int:
-	# let puzzle = load_data(filename: "13/example.txt")
-	let grids = load_data(filename: "13/input.txt")
+	let grids = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	part1(grids)
 	part2(grids)
 	0
@@ -68,12 +67,12 @@ fn row_fold(grid: Grid, r: int) -> int:
 	diff
 
 
-fn load_data(filename: str) -> List[Grid]:
+fn load_data(filename: Path) -> List[Grid]:
 	print("Loading {filename}")
 	let grids: List[Grid] = List()
 	let in_grid = true
 	var rows: Vector[Vector[int]] = new_vector()
-	for line in split_lines(text: read_file(filename)):
+	for line in filename.read_lines():
 		if str_len(text: line) == 0:
 			grids.append(Grid(rows))
 			rows = new_vector()

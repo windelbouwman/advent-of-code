@@ -1,14 +1,13 @@
 module main
 
-from std import print, read_file
+from std import print, get_arg
+from base.fs import Path, new_path
 from base.vectype import Vector, new_vector
-from base.strlib import split_lines
 from base.hashmap import HashMap, new_hashmap_str
 
 pub fn main() -> int:
 	print("1")
-	# let grid = load_grid(filename: "14/example.txt")
-	let grid = load_grid(filename: "14/input.txt")
+	let grid = load_grid(filename: new_path(filename: get_arg(arg: 0)))
 	move_north(grid)
 	print("part 1 = {calculate_load(grid)}")
 
@@ -128,9 +127,9 @@ fn move_east(grid: Grid):
 			col -= 1
 		row += 1
 
-fn load_grid(filename: str) -> Grid:
+fn load_grid(filename: Path) -> Grid:
 	let rows: Vector[Vector[char]] = new_vector()
-	let lines = split_lines(text: read_file(filename))
+	let lines = filename.read_lines()
 	for line in lines:
 		let row: Vector[char] = new_vector()
 		for c in line:

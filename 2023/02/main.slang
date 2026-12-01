@@ -1,14 +1,16 @@
 module main
 
-from std import print, read_file
+from std import print, get_arg
 from base.utils import panic
-from base.strlib import split_lines, split_string, trim, str_to_int
+from base.fs import Path, new_path
+from base.strlib import split_string, trim, str_to_int
 from base.listtype import List
 
-pub fn main():
-	let games = load_games()
+pub fn main() -> int:
+	let games = load_games(filename: new_path(filename: get_arg(arg: 0)))
 	part1(games)
 	part2(games)
+	0
 
 fn part1(games: List[Game]):
 	print("Part 1")
@@ -46,10 +48,10 @@ fn part2(games: List[Game]):
 	print("Sum of powers: {sum}")
 
 
-fn load_games() -> List[Game]:
+fn load_games(filename: Path) -> List[Game]:
 	let games: List[Game] = List()
 
-	for line in split_lines(text: read_file(filename: "input.txt")):
+	for line in filename.read_lines():
 		# print(line)
 		# Example line:
 		# Game 4: 9 red, 3 green; 3 green, 8 red, 6 blue; 12 blue, 4 green, 6 red; 4 green, 18 blue, 11 red; 9 blue, 2 green, 3 red; 14 blue, 7 red

@@ -1,16 +1,17 @@
 module main
 
-from std import print, read_file, str_len, str_slice
-from base.strlib import split_lines, is_digit, str_to_int
+from std import print, str_len, str_slice, get_arg
+from base.strlib import is_digit, str_to_int
+from base.fs import Path, new_path
 from base.listtype import List
 from aoclib import Range, ranges_overlap
 
 
-pub fn main():
-	# let schematic = load_data(filename: "example.txt")
-	let schematic = load_data(filename: "input.txt")
+pub fn main() ->int:
+	let schematic = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	part1(schematic)
 	part2(schematic)
+	0
 
 fn part1(schematic: Schematic):
 	print("Part 1")
@@ -42,11 +43,11 @@ fn part2(schematic: Schematic):
 			sum += ratio
 	print("Part 2: {sum}")
 
-fn load_data(filename: str) -> Schematic:
+fn load_data(filename: Path) -> Schematic:
 	let labels: List[Label] = List()
 	let symbols: List[Symbol] = List()
 	var row = 0
-	for line in split_lines(text: read_file(filename)):
+	for line in filename.read_lines():
 		let n = str_len(text: line)
 		var i = 0
 		while i < n:

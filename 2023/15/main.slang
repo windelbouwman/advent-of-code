@@ -1,21 +1,21 @@
 module main
 
-from std import read_file, ord, str_len, print, str_slice
+from std import get_arg, ord, str_len, print, str_slice
+from base.fs import Path, new_path
 from base.utils import assert
-from base.strlib import split_lines, split_string, str_to_int
+from base.strlib import split_string, str_to_int
 from base.listtype import List
 from base.math import modulo
 
 pub fn main() -> int:
-	# let filename = "example.txt"
-	let filename = "input.txt"
+	let filename = new_path(filename: get_arg(arg: 0))
 	let puzzle = load_puzzle(filename)
 	# part1(puzzle)
 	part2(puzzle)
 	0
 
-fn load_puzzle(filename: str) -> Puzzle:
-	let lines = split_lines(text: read_file(filename))
+fn load_puzzle(filename: Path) -> Puzzle:
+	let lines = filename.read_lines()
 	let line = lines.get(index: 0)
 	let items = split_string(text: line, sep: ',')
 	return Puzzle(items)

@@ -1,8 +1,9 @@
 """Run each input through the solution, and compare with a reference."""
 
-import pytest
-from pathlib import Path
 import subprocess
+from pathlib import Path
+
+import pytest
 
 
 @pytest.mark.parametrize("day", range(1, 13))

@@ -1,14 +1,14 @@
 module main
 
-from std import print, read_file
+from std import print, get_arg
+from base.fs import new_path
 from base.strlib import str_to_int
 from base.functools import map, sum_integers
 from base.regex import find_all_text
 
 pub fn main() -> int:
-	let text = read_file(filename: "03/input.txt")
-	# let text = read_file(filename: "03/example.txt")
-	# let text = read_file(filename: "03/example2.txt")
+	let filename = new_path(filename: get_arg(arg: 0))
+	let text = filename.read_text()
 	part1(text)
 	part2(text)
 	0
