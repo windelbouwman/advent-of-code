@@ -3,7 +3,7 @@ module main
 from std import print, get_arg
 from base.math import abs
 from base.fs import Path, new_path
-from base.strlib import str_to_int, split_string, split_lines
+from base.strlib import str_to_int, split_string
 from base.listtype import List
 from base.hashmap import HashMap, new_hashmap_int
 from base.sorting import sort_list
@@ -21,7 +21,7 @@ struct Puzzle:
 fn load_file(filename: Path) -> Puzzle:
 	let left: List[int] = List()
 	let right: List[int] = List()
-	for line in split_lines(text: filename.read_text()):
+	for line in filename.read_lines():
 		let parts = split_string(text: line, sep: ' ')
 		#print("[{parts[0]}] [{parts[3]}]")
 		let a = str_to_int(parts[0])

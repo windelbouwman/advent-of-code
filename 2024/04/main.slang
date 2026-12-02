@@ -3,7 +3,6 @@ module main
 from std import print, get_arg
 from base.fs import Path, new_path
 from base.vectype import Vector, new_vector
-from base.strlib import split_lines
 
 pub fn main() -> int:
 	let grid = load_grid(filename: new_path(filename: get_arg(arg: 0)))
@@ -75,8 +74,7 @@ fn match_word(grid: Grid, word: str, row: int, col: int, drow: int, dcol: int) -
 
 fn load_grid(filename: Path) -> Grid:
 	let rows: Vector[Vector[char]] = new_vector()
-	let lines = split_lines(text: filename.read_text())
-	for line in lines:
+	for line in filename.read_lines():
 		let row: Vector[char] = new_vector()
 		for c in line:
 			row.append(c)
