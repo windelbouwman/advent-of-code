@@ -8,7 +8,6 @@ from aoclib import get_numbers
 from base.math import sqrt, floor, ceil
 from base.functools import zip
 
-
 pub fn main() -> int:
 	let puzzle = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	part1(puzzle)

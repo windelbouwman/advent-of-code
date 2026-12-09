@@ -151,7 +151,6 @@ fn do_move2(grid: Grid, p: Position, drow: int, dcol: int):
 	p.row += drow
 	p.col += dcol
 
-
 fn load_puzzle(filename: str, wide: bool) -> Puzzle:
 	let moves: List[Direction] = List()
 	let rows: Vector[Vector[char]] = new_vector()

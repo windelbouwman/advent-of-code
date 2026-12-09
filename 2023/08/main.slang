@@ -7,7 +7,6 @@ from base.fs import Path, new_path
 from base.listtype import List
 from base.hashmap import HashMap, new_hashmap_str
 
-
 pub fn main() -> int:
 	# let puzzle = load_data(filename: "example.txt")
 	# let puzzle = load_data(filename: "example3.txt")

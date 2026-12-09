@@ -6,7 +6,7 @@ from base.fs import Path, new_path
 from base.listtype import List
 from aoclib import get_numbers, contains
 
-pub fn main() ->int:
+pub fn main() -> int:
 	let cards = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	part1(cards)
 	part2(cards)

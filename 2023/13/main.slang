@@ -66,7 +66,6 @@ fn row_fold(grid: Grid, r: int) -> int:
 		r2 += 1
 	diff
 
-
 fn load_data(filename: Path) -> List[Grid]:
 	print("Loading {filename}")
 	let grids: List[Grid] = List()

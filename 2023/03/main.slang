@@ -6,8 +6,7 @@ from base.fs import Path, new_path
 from base.listtype import List
 from aoclib import Range, ranges_overlap
 
-
-pub fn main() ->int:
+pub fn main() -> int:
 	let schematic = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	part1(schematic)
 	part2(schematic)

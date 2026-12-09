@@ -8,7 +8,7 @@ from base.hashmap import HashMap, new_hashmap_str
 from aoclib import get_numbers
 
 pub fn main() -> int:
-	let puzzle = load_data(filename: new_path(filename:get_arg(arg:0)))
+	let puzzle = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	part1(puzzle)
 	part2(puzzle)
 	0

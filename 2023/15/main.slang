@@ -94,7 +94,6 @@ class HashMap:
 		if del_index >= 0:
 			boks.lenses.delete_at(index: del_index)
 
-
 fn hash(text: str) -> int:
 	var h = 0
 	for c in text:

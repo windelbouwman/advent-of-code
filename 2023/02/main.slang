@@ -47,7 +47,6 @@ fn part2(games: List[Game]):
 		sum += power
 	print("Sum of powers: {sum}")
 
-
 fn load_games(filename: Path) -> List[Game]:
 	let games: List[Game] = List()
 

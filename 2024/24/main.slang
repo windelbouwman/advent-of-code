@@ -82,7 +82,6 @@ fn solve(filename: str):
 	let s1 = z
 	print("[{filename}] Part 1: {s1}")
 
-
 	let s2 = 0
 	print("[{filename}] Part 2: {s2}")
 

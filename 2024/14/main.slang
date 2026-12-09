@@ -113,7 +113,6 @@ fn wrap(x?: int, max: int) -> int:
 		x += max
 	x
 
-
 fn load_robots(filename: str) -> List[Robot]:
 	let lines = split_lines(text: read_file(filename))
 	let robots: List[Robot] = List()

@@ -8,7 +8,6 @@ from base.heapq import PriorityQueue, new_priority_queue_with_capacity
 from base.vectype import Vector, new_vector
 from base.settype import Set, new_set, new_str_set
 
-
 pub fn main() -> int:
 	solve(filename: "16/example.txt")
 	solve(filename: "16/example2.txt")

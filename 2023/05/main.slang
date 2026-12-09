@@ -8,7 +8,7 @@ from base.listtype import List
 from aoclib import get_numbers, find_min_value
 from base.sorting import sort_list
 
-pub fn main()->int:
+pub fn main() -> int:
 	let puzzle = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	part1(puzzle)
 	part2(puzzle)

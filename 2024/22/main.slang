@@ -46,7 +46,6 @@ fn solve(filename: str):
 					s2 = total
 				total_cost.insert(key: ds, value: total)
 
-
 	print("[{filename}] Part 2: {s2}")
 
 fn calc_diff_map(value: int) -> HashMap[DiffSequence,int]:

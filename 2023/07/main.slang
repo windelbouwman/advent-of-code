@@ -9,7 +9,7 @@ from base.sorting import sort_list
 from base.utils import panic, assert
 
 pub fn main() -> int:
-	let puzzle = load_data(filename:new_path(filename: get_arg(arg: 0)))
+	let puzzle = load_data(filename: new_path(filename: get_arg(arg: 0)))
 	# let puzzle = load_data(filename: "example.txt")
 	part1(puzzle)
 	0

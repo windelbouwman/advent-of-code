@@ -10,7 +10,6 @@ from base.listtype import List
 from base.optiontype import option_unwrap
 from base.vectype import Vector, new_vector
 
-
 pub fn main() -> int:
 	# part_1(filename: "17/example.txt")
 	part_1(filename: "17/input.txt")
